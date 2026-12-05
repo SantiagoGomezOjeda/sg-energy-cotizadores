@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091b29">
+  <meta name="description" content="Cotiza el sistema solar de un salón escolar o estima paneles a partir de tu recibo de luz con SG Energy.">
+  <title>Cotizadores solares | SG Energy</title>
+  <link rel="icon" href="assets/sg-energy-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="brand-entry.css">
+  <script defer src="entry-sun.js"></script>
+  <script defer src="photons.js"></script>
+</head>
+<body class="portal-page">
+  <section class="brand-entry" aria-label="Bienvenida a SG Energy">
+    <canvas class="entry-sun" aria-hidden="true"></canvas>
+    <div class="entry-sign" role="img" aria-label="SG Energy">
+      <img class="entry-emblem" src="assets/sg-energy-logo.webp" alt="" width="124" height="124">
+      <div class="entry-name" aria-hidden="true"><span>SG</span><span>Energy</span></div>
+    </div>
+    <a class="entry-scroll" href="#inicio-cotizadores">Desplázate para entrar<span aria-hidden="true"></span></a>
+  </section>
+  <div class="portal-content" id="inicio-cotizadores" tabindex="-1">
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./"><img src="assets/sg-energy-logo.webp" alt="" width="44" height="44">SG <b>Energy</b></a></div></header>
+  <main class="wrap portal-main">
+    <div class="portal-intro"><h1>Cotizadores <em>solares</em></h1><p>Elige qué quieres cotizar y ajusta los datos para estimar la inversión y el ahorro.</p></div>
+    <div class="portal-options">
+      <section class="portal-card school-card" aria-labelledby="school-title">
+        <div class="portal-photo" aria-hidden="true"></div>
+        <div class="portal-card-content">
+          <p class="portal-context">Culiacán, Sinaloa</p>
+          <h2 id="school-title">Mi salón de clases</h2>
+          <p>Dimensiona los paneles, el inversor y las baterías para tu aula. El caso viene listo para demostrar y genera una propuesta técnico-comercial en PDF.</p>
+          <a href="aula.html" class="button action">Abrir cotizador del salón</a>
+        </div>
+      </section>
+      <section class="portal-card home-card" aria-labelledby="home-title">
+        <div class="portal-card-content">
+          <p class="portal-context">Desde tu recibo de luz</p>
+          <h2 id="home-title">Cotizador general</h2>
+          <p>Ingresa tu pago o consumo mensual. Compara modelos y cantidades de paneles, estima tu ahorro y calcula el pago que quedaría.</p>
+          <a href="cotizador.html" class="button quiet">Abrir cotizador general</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  </div>
+</body>
+</html>

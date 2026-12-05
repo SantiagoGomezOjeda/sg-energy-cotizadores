@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091b29">
+  <meta name="description" content="Estima el precio de paneles solares y el ahorro mensual a partir de tu recibo de luz.">
+  <title>Cotizador solar general | SG Energy</title>
+  <link rel="icon" href="assets/sg-energy-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portal.css">
+  <script defer src="general-catalog.js"></script>
+  <script defer src="general.js"></script>
+  <script defer src="photons.js"></script>
+</head>
+<body class="general-page">
+  <a class="skip" href="#quote-form">Saltar al formulario</a>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./"><img src="assets/sg-energy-logo.webp" width="44" height="44" alt="">SG <b>Energy</b></a><a class="button action" href="./#inicio-cotizadores">Ver cotizadores</a></div></header>
+  <main class="wrap portal-main">
+    <section class="portal-intro"><h1>Cotizador <em>general</em></h1><p>Estima cuántos paneles necesitas, cuánto cuestan y cuánto podrías ahorrar con tu consumo actual.</p></section>
+    <div class="workspace">
+      <section class="card general-form">
+        <div class="card-head"><div><h2>Datos de tu consumo</h2><p>Usa el recibo de luz o elige la cantidad de paneles.</p></div></div>
+        <form id="quote-form" novalidate>
+          <label>¿Cómo quieres cotizar?<select id="mode"><option value="bill">Desde mi pago mensual</option><option value="energy">Con los kWh de mi recibo</option><option value="manual">Con una cantidad de paneles</option></select></label>
+          <div class="fields" id="bill-fields"><label>Pago promedio al mes (MXN)<input type="number" id="bill" step="any" min="0.01" placeholder="Escribe tu pago" required></label></div>
+          <div class="fields" id="energy-fields" hidden><label>Consumo mensual (kWh)<input type="number" id="monthly-energy" step="any" min="0.01" placeholder="Escribe tus kWh" required></label></div>
+          <div class="fields" id="tariff-fields"><label>Cargos fijos (MXN/mes)<input id="fixed" type="number" min="0" value="0" step="any" required></label><label>Precio por kWh (MXN)<input id="rate" type="number" min="0.001" value="4.067" step="any" required></label></div>
+          <p class="note">Si el recibo cubre dos meses, divide entre dos el pago, los cargos y el consumo. Sustituye la tarifa de ejemplo por la de tu recibo.</p>
+          <label>Modelo de panel<select id="panel-choice"><option value="">Recomendación automática</option></select></label>
+          <p class="note" id="panel-info"></p>
+          <div class="fields"><label id="scenario-field">Probar otra cantidad<input id="scenario-count" type="number" min="1" max="10000" step="1" placeholder="Usar recomendación"></label><label>Paneles a instalar<input type="number" id="quantity" min="1" max="10000" step="1" required></label></div>
+          <div class="fields"><label>Equipos y otros gastos (MXN)<input id="extras" type="number" min="0" max="1000000000" step="any" placeholder="0"></label><label>Mano de obra (%)<input id="installation" type="number" min="0" max="100" value="40" step="any" required></label></div>
+          <details id="yield-fields"><summary>Ajustar producción solar</summary><div class="fields"><label>Horas solares pico al día<input type="number" id="sun-hours" min="0.01" max="24" value="5.5" step="any" required></label><label>Rendimiento del sistema (%)<input type="number" id="performance" min="0.01" max="100" value="80" step="any" required></label></div></details>
+          <button class="quiet" type="button" id="reset-quote">Restablecer cotización</button>
+        </form>
+        <p class="note" id="quote-error" role="status"></p>
+      </section>
+      <section class="card quote-results" id="quote-output" aria-label="Resultados de tu cotización" hidden>
+        <div class="card-head"><div><h2>Estimación solar</h2><p>SG Energy</p></div></div>
+        <p id="quantity-note"></p><p id="retail-source" class="note"></p>
+        <div id="sizing" class="stats"></div>
+        <div class="quote-total"><span>Inversión estimada · MXN</span><strong id="total"></strong><p id="scope-note"></p></div>
+        <p id="demand-summary" class="note" hidden></p>
+        <section><h3>Ahorro y recuperación</h3><div class="stats" id="savings-values"></div><p class="note" id="savings-note"></p></section>
+        <p class="note">Estimación para comparar paneles. Para dimensionar un sistema completo, abre el cotizador del salón.</p>
+        <div class="quote-actions"><button id="download-quote" type="button" class="button action" disabled>Descargar CSV</button><button id="print-quote" type="button" class="quiet" disabled>Imprimir estimación</button></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

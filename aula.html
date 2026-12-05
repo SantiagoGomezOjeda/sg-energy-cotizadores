@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091b29">
+  <meta name="description" content="Cotizador de SG Energy para dimensionar el sistema solar del salón en Culiacán y generar una propuesta técnico-comercial.">
+  <title>Cotizador solar para mi salón | SG Energy</title>
+  <link rel="icon" href="assets/sg-energy-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="engineering.js"></script>
+  <script defer src="classroom-scene.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="panel-explorer.js"></script>
+  <script defer src="photons.js"></script>
+</head>
+<body>
+  <div id="application">
+    <a class="skip" href="#inventario">Saltar al inventario</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="./"><img src="assets/sg-energy-logo.webp" alt="" width="44" height="44">SG <b>Energy</b></a>
+        <nav aria-label="Navegación principal"><a href="#inventario">Inventario</a><a href="#sistema">Sistema</a><a href="#catalogo">Catálogo</a></nav>
+        <a class="button action" href="#documento">Reporte PDF</a>
+      </div>
+    </header>
+    <main id="inicio" class="wrap">
+      <nav class="aula-back" aria-label="Cotizadores"><a href="./#inicio-cotizadores">Ver cotizadores</a></nav>
+      <section class="hero" aria-labelledby="main-title">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span>Culiacán, Sinaloa</p>
+          <h1 id="main-title">Energía solar <em>para tu salón.</em></h1>
+          <p>Dimensiona los paneles, el inversor y las baterías con el consumo de tu aula. Consulta la inversión y genera tu propia propuesta.</p>
+          <a class="button action" href="#inventario">Editar datos del aula</a>
+        </div>
+        <section id="aula-scene" aria-label="Modelo tridimensional del aula">
+          <figure>
+            <canvas role="img" aria-label="Maqueta 3D. Los paneles del techo envían corriente continua al inversor, que suministra corriente alterna al salón."></canvas>
+            <figcaption><output aria-label="Arreglo mostrado"></output></figcaption>
+          </figure>
+          <div class="scene-controls"><label for="roof">Vista de la azotea</label><input id="roof" type="range" min="0" max="100" value="35"><button class="quiet" type="button">Pausar flujo</button></div>
+          <div class="scene-key"><span><i></i> Corriente continua</span><span><i></i> Corriente alterna</span></div>
+        </section>
+      </section>
+      <section id="snapshot" class="snapshot" aria-label="Resumen del escenario"></section>
+      <noscript><p class="callout warning">Activa JavaScript para calcular la propuesta solar.</p></noscript>
+      <div class="workspace">
+        <div class="scenario-column"><form id="scenario" novalidate>
+          <section class="card" id="inventario">
+            <div class="card-head"><div><h2>Inventario del aula</h2><p>Potencia y horas de uso por equipo.</p></div><button id="restore-case" class="quiet" type="button">Restablecer caso</button></div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Inventario editable"><table class="editor"><thead><tr><th>Equipo</th><th>Cant.</th><th>W por equipo</th><th>h/día</th><th>Rama CA</th><th aria-label="Acciones"></th></tr></thead><tbody id="equipment"></tbody></table></div>
+            <button id="add" class="quiet add" type="button">+ Agregar equipo</button>
+            <p class="note">Se supone que todos los equipos pueden encenderse a la vez. Las 3 toneladas del aire acondicionado describen su capacidad de enfriamiento. Sus 3,000 W eléctricos son una estimación editable.</p>
+          </section>
+          <section class="card" id="parametros">
+            <div class="card-head"><div><h2>Parámetros del proyecto</h2><p>Calendario, recurso solar y costo de la electricidad.</p></div></div>
+            <div class="fields" id="parameters"></div>
+            <label class="tax-field">IVA del inversor<select id="tax-status"><option value="pending">Pendiente de confirmar</option><option value="included">Proveedor confirma que está incluido</option><option value="add">Agregar 16 % al precio publicado</option></select></label>
+            <details><summary>Supuestos y parámetros avanzados</summary><div class="fields" id="advanced"></div><p class="note">Las temperaturas corresponden a la celda del panel. Usa la tarifa variable de tu recibo y registra los cargos fijos por separado.</p></details>
+            <details id="component-settings"><summary>Selección de componentes y arreglo</summary>
+              <div class="fields">
+                <label>Panel<select id="panel"><option value="auto">Recomendación automática</option></select></label>
+                <label>Inversor<select id="inverter"><option value="auto">Recomendación automática</option></select></label>
+                <label>Módulos de batería <small>0 para automático</small><input id="batteries" required type="number" min="0" max="16" step="1" value="0"></label>
+              </div>
+              <label class="checkbox"><input id="manual" type="checkbox"> Editar las cadenas de paneles</label>
+              <fieldset id="strings" hidden disabled>
+                <legend>Arreglo por rastreador (MPPT)</legend>
+                <div class="fields" id="manual-parameters"></div>
+                <p class="note">Cada cadena dentro de un mismo MPPT usa la misma cantidad de módulos en serie. Usa 0 cadenas para dejar una entrada libre.</p>
+              </fieldset>
+            </details>
+          </section>
+          <p class="callout warning" id="error" role="alert" hidden></p>
+        </form>
+        <section id="panel-explorer" aria-labelledby="panel-heading">
+          <header><h2 id="panel-heading">Dentro del panel solar</h2><p>Vista por capas de un módulo de silicio cristalino.</p></header>
+          <canvas aria-label="Vista tridimensional del panel y sus componentes separados"></canvas>
+          <div class="panel-controls"><button type="button" class="quiet" data-play>Ver apertura</button><label>Apertura <input type="range" min="0" max="100" value="0" aria-label="Apertura del panel"></label></div>
+          <div class="panel-detail"><label>Explorar componente <select aria-label="Explorar componente"></select></label><p data-description></p></div>
+          <small>Modelo ilustrativo. La construcción varía por fabricante. <a href="https://www.energy.gov/sites/default/files/2022-02/Solar%20Energy%20Supply%20Chain%20Report%20-%20Final_0.pdf#page=50" target="_blank" rel="noopener">Referencia técnica</a></small>
+        </section></div>
+        <aside class="card" id="sistema" aria-labelledby="design-title">
+          <div class="card-head"><div><h2 id="design-title">Sistema y ahorro</h2><p>Resultados de tu escenario.</p></div></div>
+          <div id="result"></div><details><summary>Cómo leer los datos técnicos</summary><div id="glossary"></div></details>
+        </aside>
+      </div>
+      <section class="card" id="catalogo">
+        <div class="card-head"><div><h2>Catálogo comercial</h2><p>Precios de referencia en MXN y documentación de cada equipo.</p></div></div>
+        <div id="catalog-table"></div>
+      </section>
+      <section class="card report-card" id="documento">
+        <div class="card-head"><div><h2>Propuesta técnico-comercial</h2><p>El PDF usa el escenario que está activo en el cotizador.</p></div></div>
+        <form id="report-form">
+          <div class="fields"><label>Nombre del proyecto<input id="client" required maxlength="72" value="Aula escolar en Culiacán"></label><label>Nombre completo<input id="author" required maxlength="72" autocomplete="name" value="Santiago Gómez Ojeda"></label><label>Matrícula<input id="student" required maxlength="24" value="A01744276" autocomplete="off"></label></div>
+          <button class="button action" id="print" type="submit">Generar reporte PDF</button>
+          <p class="note">En la ventana de impresión selecciona «Guardar como PDF».</p>
+        </form>
+      </section>
+    </main>
+    <footer class="wrap"><span>SG Energy · TE1020</span><span>Cotizador académico para el aula</span></footer>
+  </div>
+  <article id="report" aria-label="Propuesta técnico-comercial de SG Energy"></article>
+  <template id="equipment-row"><tr><td><input data-key="name" aria-label="Equipo" maxlength="60" required></td><td data-label="Cantidad"><input data-key="quantity" aria-label="Cantidad" type="number" min="1" max="1000" step="1" required></td><td data-label="W por equipo"><input data-key="watts" aria-label="Watts por equipo" type="number" min="1" max="50000" step="any" required></td><td data-label="h/día"><input data-key="hours" aria-label="Horas al día" type="number" min="0" max="24" step="any" required></td><td data-label="Rama CA"><select data-key="circuit" aria-label="Alimentación"><option value="L1">120 V L1</option><option value="L2">120 V L2</option><option value="240">240 V L1–L2</option></select></td><td><button type="button" class="quiet remove" aria-label="Quitar equipo">×</button></td></tr></template>
+</body>
+</html>
+
